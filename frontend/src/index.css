@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-wrap: wrap;
+}
+
+@layer base {
+  h1 {
+    @apply text-black text-2xl font-bold;
+  }
+}

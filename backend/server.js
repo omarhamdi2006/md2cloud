@@ -9,6 +9,12 @@ import { initializeApp, cert } from "firebase-admin/app";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { getAuth } from "firebase-admin/auth";
 
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "https://md2cloud-rens.vercel.app"],
+  }),
+);
+
 // rate limiter: 100 requests per 15 minutes per IP
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -54,11 +60,6 @@ app.use("/api", limiter);
 
 app.use(express.json());
 // cors restricted to the frontend; localhost and deployed frontend domain
-app.use(
-  cors({
-    origin: ["http://localhost:5173", "https://md2cloud-rens.vercel.app"],
-  }),
-);
 
 // check if a buffer is valid UTF-8
 function isValidUtf8(buffer) {

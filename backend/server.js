@@ -56,7 +56,7 @@ app.use(express.json());
 // cors restricted to the frontend; localhost and deployed frontend domain
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://your-frontend-domain.web.app"],
+    origin: ["http://localhost:5173", "https://md2cloud-rens.vercel.app"],
   }),
 );
 
